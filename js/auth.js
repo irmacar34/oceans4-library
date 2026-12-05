@@ -8,7 +8,7 @@ LMS.Auth = {
     var Store = LMS.Store;
     username = String(username || '').trim();
 
-    var staff = Store.data.staff.find(function (s) { return s.username === username; });
+    var staff = Store.data.staff.find(function (s) { return s.username === username.toLowerCase(); });
     if (staff) {
       if (staff.password !== password) throw LMS.AppError(401, 'Wrong username or password.');
       return { role: 'staff', id: staff.username, name: staff.name };

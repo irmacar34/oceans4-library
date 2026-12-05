@@ -146,6 +146,15 @@ LMS.Tests = (function () {
       var denied = calls.map(errorOf).filter(function (e) { return e && e.code === 403; }).length;
       return { ok: denied === calls.length, note: denied + '/' + calls.length + ' denied' };
     });
+    test('T-21', 'Staff can add another staff account', 'Staff management', function () {
+      LMS.Staff.add(staff(), { name: 'Ivo Marinov', username: 'ivo.m', password: 'library1' });
+      var e = errorOf(function () { LMS.Staff.add(staff(), { name: 'X', username: 'ivo.m', password: 'library1' }); });
+      return { ok: LMS.Auth.login('ivo.m', 'library1').role === 'staff' && e && e.code === 409 };
+    });
+    test('T-22', 'Member cannot manage staff accounts', 'NFR-06', function () {
+      var e = errorOf(function () { LMS.Staff.add(member('273500101'), { name: 'X', username: 'hacker', password: 'secret12' }); });
+      return { ok: e && e.code === 403 };
+    });
     return results;
   }
 

@@ -263,7 +263,9 @@ LMS.UI = (function () {
       '<div class="form-row">' + field('em-name', 'Full name', m.name) + field('em-faculty', 'Faculty / institutional no.', m.facultyNo) + field('em-national', 'National ID', m.nationalId) + '</div>' +
       '<div class="form-row">' + field('em-email', 'Email', m.email, 'email') + field('em-phone', 'Phone', m.phone) +
       '<div><label for="em-uni">University status</label><select id="em-uni"><option value="1"' + (m.universityActive ? ' selected' : '') + '>Active</option><option value="0"' + (!m.universityActive ? ' selected' : '') + '>Inactive</option></select></div></div>' +
-      '<button type="submit">Save changes</button></form></div>';
+      '<button type="submit">Save changes</button></form></div>' +
+      (m.activated ? '<div class="box"><h2>Reset password</h2><form id="member-password-form" data-id="' + h(m.id) + '" class="form-row">' +
+        '<div>' + field('mp-password', 'New password for the member', '') + '</div><div><button type="submit">Save new password</button></div></form></div>' : '');
     return html;
   };
 
@@ -327,6 +329,24 @@ LMS.UI = (function () {
       return '<tr><td style="white-space:nowrap">' + h(a.time) + '</td><td>' + h(a.user) + '</td><td>' + h(a.action) + '</td><td>' + h(a.details) + '</td></tr>';
     });
     return '<h1>Activity log</h1><div class="box">' + table(['Time', 'User', 'Action', 'Details'], rows, 'No activity yet.') + '</div>';
+  };
+
+  pages.staff = function (app) {
+    var list = LMS.Staff.list(app.user);
+    var rows = list.map(function (s) {
+      return '<tr><td>' + h(s.username) + '</td><td>' + h(s.name) + '</td><td>' + h(s.added) + '</td><td>' +
+        (s.username === app.user.id ? '<span class="muted">you</span>' : '<button class="small secondary" data-action="remove-staff" data-id="' + h(s.username) + '">Remove</button>') + '</td></tr>';
+    });
+    return '<h1>Staff accounts</h1><div class="box">' + table(['Username', 'Name', 'Added', ''], rows) + '</div>' +
+      '<div class="columns"><div class="box"><h2>Add a staff member</h2><form id="add-staff-form">' +
+      '<p>' + field('ns-name', 'Full name', '') + '</p><p>' + field('ns-username', 'Username', '', 'text', 'autocomplete="off"') + '</p>' +
+      '<p>' + field('ns-password', 'Password (at least 6 characters)', '', 'password', 'autocomplete="new-password"') + '</p>' +
+      '<button type="submit">Add staff member</button></form></div>' +
+      '<div class="box"><h2>Change a password</h2><form id="staff-password-form">' +
+      '<p><label for="sp-user">Account</label><select id="sp-user">' + list.map(function (s) {
+        return '<option value="' + h(s.username) + '"' + (s.username === app.user.id ? ' selected' : '') + '>' + h(s.username) + ' (' + h(s.name) + ')</option>'; }).join('') + '</select></p>' +
+      '<p>' + field('sp-password', 'New password', '', 'password', 'autocomplete="new-password"') + '</p>' +
+      '<button type="submit">Change password</button></form></div></div>';
   };
 
   pages.settings = function () {

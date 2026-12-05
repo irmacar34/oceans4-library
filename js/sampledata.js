@@ -100,7 +100,7 @@ LMS.createSampleData = function (today) {
     version: 2,
     settings: { dateOverride: '' },
     counters: { 'BK': 900, 'C': 900, 'M': 8, 'A': 2, 'L': 10, 'RSV': 2, 'order': 2 },
-    staff: [{ username: 'staff', password: 'admin123', name: 'Nadia Koleva' }],
+    staff: [{ username: 'staff', password: 'admin123', name: 'Nadia Koleva', added: day(-60) }],
     books: books,
     copies: copies,
     members: members,

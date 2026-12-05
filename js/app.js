@@ -16,7 +16,7 @@ var App = {
   },
 
   staffMenu: [['dashboard', 'Dashboard'], ['books', 'Books'], ['members', 'Members'], ['loans', 'Loans & Returns'],
-    ['reservations', 'Reservations'], ['search', 'Catalogue Search'], ['import', 'Import'], ['activity', 'Activity'], ['settings', 'Settings']],
+    ['reservations', 'Reservations'], ['search', 'Catalogue Search'], ['import', 'Import'], ['staff', 'Staff'], ['activity', 'Activity'], ['settings', 'Settings']],
   memberMenu: [['search', 'Search Books'], ['account', 'My Account']],
   guestMenu: [['search', 'Search Books'], ['login', 'Log In']],
 
@@ -65,7 +65,7 @@ var App = {
     var menu = u ? (u.role === 'staff' ? App.staffMenu : App.memberMenu) : App.guestMenu;
 
     var allowed = menu.map(function (x) { return x[0]; }).concat(['book', 'member', 'reservation', 'login']);
-    var staffOnly = ['dashboard', 'books', 'members', 'member', 'loans', 'reservations', 'import', 'activity', 'settings'];
+    var staffOnly = ['dashboard', 'books', 'members', 'member', 'loans', 'reservations', 'import', 'staff', 'activity', 'settings'];
     if (!LMS.UI.pages[page.name]) page = { name: u ? menu[0][0] : 'login' };
 
     document.getElementById('user-box').innerHTML = u
@@ -211,6 +211,24 @@ var App = {
         App.render();
         break;
 
+      case 'add-staff-form':
+        App.run(function () {
+          return LMS.Staff.add(u, { name: val('ns-name'), username: val('ns-username'), password: document.getElementById('ns-password').value });
+        }, function (s) { return 'Staff account "' + s.username + '" created for ' + s.name + '.'; });
+        break;
+
+      case 'staff-password-form':
+        App.run(function () {
+          LMS.Staff.changePassword(u, val('sp-user'), document.getElementById('sp-password').value);
+        }, 'Password changed.');
+        break;
+
+      case 'member-password-form':
+        App.run(function () {
+          LMS.Members.resetPassword(u, form.dataset.id, val('mp-password'));
+        }, 'New password saved. Give it to the member.');
+        break;
+
       case 'date-form':
         App.run(function () {
           LMS.Store.data.settings.dateOverride = val('set-date');
@@ -268,6 +286,8 @@ var App = {
         st.importState.text = document.getElementById('imp-text').value;
         App.run(function () { st.importState.result = LMS.Import.run(u, st.importState.type, st.importState.text); return st.importState.result; },
           function (r) { return r.imported + ' row(s) imported, ' + r.rejected.length + ' rejected.'; }); break;
+      case 'remove-staff':
+        App.run(function () { LMS.Staff.remove(u, id); }, 'Staff account removed.'); break;
       case 'reset-data':
         LMS.Store.reset(); App.setUser(null);
         App.show('success', 'Sample data has been restored. Please log in again.'); App.go('login'); break;

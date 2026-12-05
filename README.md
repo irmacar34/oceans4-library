@@ -1,7 +1,5 @@
 # OCEANS 4 Library Management System
 
-**Live demo:** https://irmacar34.github.io/oceans4-library/
-
 Course project for Software Development and Systems Technology (SDST).
 Team OCEANS 4: Tuuche Akmanoglu, Ece İlayda Kırcalı, Şeymanur Polat, İrem Acar.
 
@@ -13,7 +11,7 @@ reserve books that are not available and follow their own loans.
 
 No installation is needed.
 
-1. Download the repository (Code → Download ZIP) and unzip it.
+1. Unzip the folder.
 2. Open `index.html` in Google Chrome or Mozilla Firefox (double-click).
 3. Log in with one of the demo accounts below.
 
@@ -52,6 +50,7 @@ and one data store.
 | `js/catalogue.js` | Books, copies, search, availability | FR-08 – FR-12, FR-23 |
 | `js/circulation.js` | Loans, returns, shelving, overdue list | FR-15 – FR-17 |
 | `js/reservations.js` | Reservation queue, holds, expiry | FR-18 – FR-21 |
+| `js/staff.js` | Staff accounts, member password reset | – |
 | `js/ui.js` | HTML for all pages | – |
 | `js/app.js` | Page navigation, forms and buttons | – |
 | `tests/tests.html` | Automated tests (TC-01 – TC-07 and more) | Lab 5 |
@@ -59,6 +58,14 @@ and one data store.
 
 Every function that changes data or shows personal data receives the logged-in user and checks the role first.
 For members, the member ID is always taken from the login session, never from the page address.
+
+## Everyday use (staff)
+
+- **Add a student or academic:** Members → *Register a new member*, then open the member, check the ID card, set a first password and click *Activate account*.
+- **Add a staff member:** Staff → *Add a staff member* (username + password, at least 6 characters).
+- **Change passwords:** Staff → *Change a password*; a member's password can be reset on the member page.
+- **Add books:** Books → *Add a new book*, then add the physical copies on the book page.
+- **See what a student borrowed:** Members → *Find a member* → faculty number.
 
 ## Business rules used in the prototype
 
