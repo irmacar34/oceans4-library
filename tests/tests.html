@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OCEANS 4 Library - Tests</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header><div class="header-inner"><a class="logo" href="../index.html">OCEANS 4 Library <span>Automated tests</span></a></div></header>
+  <main>
+    <h1>Automated tests</h1>
+    <div class="box">
+      <p>These checks use a separate copy of the sample data with the date fixed to 2026-11-10 (the date used in the Lab 5 test cases). Your data in the app is not changed.</p>
+      <button id="run">Run tests again</button> <a class="button secondary" href="../index.html">Back to the app</a>
+    </div>
+    <div class="box" id="results"></div>
+  </main>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/sampledata.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/catalogue.js"></script>
+  <script src="../js/members.js"></script>
+  <script src="../js/circulation.js"></script>
+  <script src="../js/reservations.js"></script>
+  <script src="../js/import.js"></script>
+  <script src="tests.js"></script>
+  <script>
+    function showResults() {
+      var r = LMS.Tests.runAll();
+      var passed = r.filter(function (t) { return t.ok; }).length;
+      var h = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+      document.getElementById('results').innerHTML = '<h2>' + passed + ' of ' + r.length + ' tests passed</h2><div class="table-wrap"><table><thead><tr>' +
+        '<th>ID</th><th>Test</th><th>Requirement</th><th>Result</th><th>Details</th></tr></thead><tbody>' +
+        r.map(function (t) {
+          return '<tr><td>' + t.id + '</td><td>' + h(t.name) + '</td><td>' + h(t.covers) + '</td><td>' +
+            (t.ok ? '<span class="status st-ON_SHELF">PASS</span>' : '<span class="status st-LOST">FAIL</span>') + '</td><td>' + h(t.note) + '</td></tr>';
+        }).join('') + '</tbody></table></div>';
+    }
+    document.getElementById('run').addEventListener('click', showResults);
+    showResults();
+  </script>
+</body>
+</html>

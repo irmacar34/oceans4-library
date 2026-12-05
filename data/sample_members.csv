@@ -1,0 +1,5 @@
+id,name,type,facultyNo,nationalId,email,phone,universityStatus
+M-101,Ivan Georgiev,student,273500121,9911110011,ivan.georgiev@uni.example,+359 88 000 0121,active
+A-101,Prof. Leyla Sahin,academic,AC-4410,7012120022,l.sahin@uni.example,+359 88 000 0210,active
+M-102,Petya Ilieva,student,,9913130033,petya.ilieva@uni.example,,active
+M-103,Copy Of Elif,student,273500101,9914140044,copy@uni.example,,active
