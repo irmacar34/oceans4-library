@@ -1,5 +1,7 @@
 # OCEANS 4 Library Management System
 
+**Live demo:** https://irmacar34.github.io/oceans4-library/
+
 Course project for Software Development and Systems Technology (SDST).
 Team OCEANS 4: Tuuche Akmanoglu, Ece İlayda Kırcalı, Şeymanur Polat, İrem Acar.
 
@@ -11,7 +13,7 @@ reserve books that are not available and follow their own loans.
 
 No installation is needed.
 
-1. Unzip the folder.
+1. Download the repository (Code → Download ZIP) and unzip it.
 2. Open `index.html` in Google Chrome or Mozilla Firefox (double-click).
 3. Log in with one of the demo accounts below.
 
