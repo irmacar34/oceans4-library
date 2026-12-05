@@ -79,9 +79,11 @@ LMS.Members = {
     LMS.Auth.requireStaff(user);
     this.validate(data);
     var prefix = data.type === 'academic' ? 'A' : 'M';
-    var id = LMS.Store.nextId(prefix);
-    if (prefix === 'M') id = 'M-' + id.split('-')[1].padStart(3, '0');
-    else id = 'A-' + id.split('-')[1].padStart(3, '0');
+    var id;
+    do {
+      id = LMS.Store.nextId(prefix);
+      id = prefix + '-' + id.split('-')[1].padStart(3, '0');
+    } while (LMS.Store.member(id));
     var m = { id: id, name: data.name.trim(), type: data.type, facultyNo: data.facultyNo.trim(), nationalId: data.nationalId.trim(),
       email: data.email.trim(), phone: (data.phone || '').trim(), universityActive: data.universityActive !== false,
       activated: false, password: '', registered: LMS.Store.today() };

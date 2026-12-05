@@ -96,7 +96,7 @@ LMS.createSampleData = function (today) {
     { id: 'RSV-002', bookId: 'BK-202', memberId: 'M-002', requested: day(-1) + ' 11:15', order: 2, status: 'WAITING', copyNo: null, holdUntil: null }
   ];
 
-  return {
+  var data = {
     version: 2,
     settings: { dateOverride: '', requireIdCheck: true },
     counters: { 'BK': 900, 'C': 900, 'M': 8, 'A': 2, 'L': 10, 'RSV': 2, 'order': 2 },
@@ -108,4 +108,5 @@ LMS.createSampleData = function (today) {
     reservations: reservations,
     activity: []
   };
+  return LMS.mergeExtraData(data, today);
 };

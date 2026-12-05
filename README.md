@@ -43,7 +43,8 @@ and one data store.
 | File | Module | Requirements |
 | --- | --- | --- |
 | `js/storage.js` | Data access: load/save, lookups, IDs, activity log, business rules | all |
-| `js/sampledata.js` | Fictitious sample data | BR-08 |
+| `js/sampledata.js` | Fictitious sample data (core records used in the tests) | BR-08 |
+| `js/sampledata_extra.js` | More fictitious data: 100 books, ~157 copies, 200 members, loans and reservations | BR-08 |
 | `js/auth.js` | Login and permission checks | NFR-05, NFR-06 |
 | `js/import.js` | Bulk CSV import with validation | FR-01 – FR-04 |
 | `js/members.js` | Member lookup, registration, activation, member record | FR-05 – FR-07, FR-13, FR-14, FR-22 |

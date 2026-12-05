@@ -15,10 +15,11 @@ var App = {
     confirmDelete: null
   },
 
-  staffMenu: [['dashboard', 'Dashboard'], ['books', 'Books'], ['members', 'Members'], ['loans', 'Loans & Returns'],
-    ['reservations', 'Reservations'], ['search', 'Catalogue Search'], ['import', 'Import'], ['staff', 'Staff'], ['activity', 'Activity'], ['settings', 'Settings']],
-  memberMenu: [['search', 'Search Books'], ['account', 'My Account']],
-  guestMenu: [['search', 'Search Books'], ['login', 'Log In']],
+  staffMenu: [['dashboard', 'Dashboard', 'dashboard'], ['books', 'Books', 'book'], ['members', 'Members', 'users'], ['loans', 'Loans & Returns', 'swap'],
+    ['reservations', 'Reservations', 'clock'], ['search', 'Catalogue Search', 'search'], ['import', 'Import', 'upload'], ['staff', 'Staff', 'shield'],
+    ['activity', 'Activity', 'list'], ['settings', 'Settings', 'gear']],
+  memberMenu: [['search', 'Search Books', 'search'], ['account', 'My Account', 'user']],
+  guestMenu: [['search', 'Search Books', 'search'], ['login', 'Log In', 'login']],
 
   start: function () {
     LMS.Store.init();
@@ -69,12 +70,12 @@ var App = {
     if (!LMS.UI.pages[page.name]) page = { name: u ? menu[0][0] : 'login' };
 
     document.getElementById('user-box').innerHTML = u
-      ? 'Logged in as <b>' + LMS.UI.h(u.name) + '</b> (' + (u.role === 'staff' ? 'staff' : LMS.UI.h(u.id)) + ')<button data-action="logout">Log out</button>'
+      ? LMS.UI.avatar(u.name, 'sm') + '<span class="who"><b>' + LMS.UI.h(u.name) + '</b><small>' + (u.role === 'staff' ? 'Library staff' : LMS.UI.h(u.id)) + '</small></span><button data-action="logout">Log out</button>'
       : '';
     document.getElementById('menu').innerHTML = menu.map(function (x) {
       var active = x[0] === page.name || (page.name === 'book' && x[0] === (u && u.role === 'staff' ? 'books' : 'search')) ||
         (page.name === 'member' && x[0] === 'members') || (page.name === 'reservation' && x[0] === 'account');
-      return '<li><a href="#' + x[0] + '"' + (active ? ' class="active"' : '') + '>' + x[1] + '</a></li>';
+      return '<li><a href="#' + x[0] + '"' + (active ? ' class="active"' : '') + '>' + LMS.UI.icon(x[2], 16) + '<span>' + x[1] + '</span></a></li>';
     }).join('');
 
     var html;
@@ -90,7 +91,9 @@ var App = {
     }
     document.getElementById('message').innerHTML = App.message
       ? '<div class="message ' + App.message.type + '">' + LMS.UI.h(App.message.text) + '</div>' : '';
-    document.getElementById('page').innerHTML = html;
+    var pageEl = document.getElementById('page');
+    pageEl.innerHTML = html;
+    pageEl.classList.remove('fade'); void pageEl.offsetWidth; pageEl.classList.add('fade');
   },
 
   // run an action, show success or error message, then redraw

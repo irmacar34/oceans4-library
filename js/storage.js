@@ -52,7 +52,12 @@ LMS.Store = {
     if (this.persist) {
       try {
         var saved = JSON.parse(localStorage.getItem(this.KEY));
-        if (saved && saved.books) { this.data = saved; return; }
+        if (saved && saved.books) {
+          this.data = saved;
+          // data saved by an older version: add the new sample records, keep everything else
+          if (!saved.version || saved.version < 3) { LMS.mergeExtraData(this.data, LMS.Dates.format(new Date())); this.save(); }
+          return;
+        }
       } catch (e) { /* storage not available, use sample data */ }
     }
     this.data = LMS.createSampleData(LMS.Dates.format(new Date()));
@@ -84,10 +89,18 @@ LMS.Store = {
   },
 
   nextId: function (prefix) {
-    var counters = this.data.counters;
-    counters[prefix] = (counters[prefix] || 0) + 1;
+    var counters = this.data.counters, d = this.data, id;
     var width = prefix === 'RSV' ? 3 : 0;
-    return prefix + '-' + String(counters[prefix]).padStart(width, '0');
+    var taken = function (x) {
+      return d.books.some(function (b) { return b.id === x; }) || d.copies.some(function (c) { return c.copyNo === x; }) ||
+        d.members.some(function (m) { return m.id === x; }) || d.loans.some(function (l) { return l.id === x; }) ||
+        d.reservations.some(function (r) { return r.id === x; });
+    };
+    do {
+      counters[prefix] = (counters[prefix] || 0) + 1;
+      id = prefix + '-' + String(counters[prefix]).padStart(width, '0');
+    } while (taken(id));
+    return id;
   },
 
   log: function (user, action, details) {

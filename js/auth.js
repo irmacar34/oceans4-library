@@ -15,7 +15,7 @@ LMS.Auth = {
     }
 
     var m = Store.data.members.find(function (x) {
-      return x.facultyNo === username || x.id === username.toUpperCase();
+      return x.facultyNo.toUpperCase() === username.toUpperCase() || x.id === username.toUpperCase();
     });
     if (!m || !m.password || m.password !== password) {
       if (m && !m.activated) throw LMS.AppError(403, 'Your library account is not activated yet. Please visit the library desk with your ID card.');
