@@ -94,6 +94,9 @@ var App = {
     var pageEl = document.getElementById('page');
     pageEl.innerHTML = html;
     pageEl.classList.remove('fade'); void pageEl.offsetWidth; pageEl.classList.add('fade');
+    document.querySelectorAll('#lang-switch button').forEach(function (b) { b.classList.toggle('on', b.dataset.lang === LMS.I18N.current()); });
+    LMS.I18N.apply(document.body);
+    document.documentElement.lang = LMS.I18N.current();
   },
 
   // run an action, show success or error message, then redraw
@@ -252,6 +255,8 @@ var App = {
     if (!btn) return;
     var u = App.user, id = btn.dataset.id, st = App.state;
     switch (btn.dataset.action) {
+      case 'lang':
+        LMS.I18N.setLang(btn.dataset.lang); App.render(); break;
       case 'logout':
         App.setUser(null); App.show('info', 'You have logged out.'); App.go('login'); break;
       case 'quick-category':

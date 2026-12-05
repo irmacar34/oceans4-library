@@ -55,7 +55,7 @@ LMS.Store = {
         if (saved && saved.books) {
           this.data = saved;
           // data saved by an older version: add the new sample records, keep everything else
-          if (!saved.version || saved.version < 3) { LMS.mergeExtraData(this.data, LMS.Dates.format(new Date())); this.save(); }
+          if (!saved.version || saved.version < 4) { LMS.mergeExtraData(this.data, LMS.Dates.format(new Date())); this.save(); }
           return;
         }
       } catch (e) { /* storage not available, use sample data */ }

@@ -44,7 +44,7 @@ and one data store.
 | --- | --- | --- |
 | `js/storage.js` | Data access: load/save, lookups, IDs, activity log, business rules | all |
 | `js/sampledata.js` | Fictitious sample data (core records used in the tests) | BR-08 |
-| `js/sampledata_extra.js` | More fictitious data: 100 books, ~157 copies, 200 members, loans and reservations | BR-08 |
+| `js/sampledata_extra.js` | More fictitious data: 120 books (incl. 20 novels in English, Turkish and Bulgarian), ~188 copies, 200 members, loans and reservations | BR-08 |
 | `js/auth.js` | Login and permission checks | NFR-05, NFR-06 |
 | `js/import.js` | Bulk CSV import with validation | FR-01 – FR-04 |
 | `js/members.js` | Member lookup, registration, activation, member record | FR-05 – FR-07, FR-13, FR-14, FR-22 |
@@ -52,6 +52,7 @@ and one data store.
 | `js/circulation.js` | Loans, returns, shelving, overdue list | FR-15 – FR-17 |
 | `js/reservations.js` | Reservation queue, holds, expiry | FR-18 – FR-21 |
 | `js/staff.js` | Staff accounts, member password reset | – |
+| `js/i18n.js` | Language switch: English, Turkish, Bulgarian | – |
 | `js/ui.js` | HTML for all pages | – |
 | `js/app.js` | Page navigation, forms and buttons | – |
 | `tests/tests.html` | Automated tests (TC-01 – TC-07 and more) | Lab 5 |

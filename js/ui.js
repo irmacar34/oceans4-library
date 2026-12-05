@@ -44,7 +44,7 @@ LMS.UI = (function () {
   // each category gets its own colour, used for book covers and labels
   var CATEGORY_COLORS = { 'Marine Science': '#3E7CA6', 'Computer Science': '#8A3B58', 'History': '#A0663E', 'Mathematics': '#5E5BA8',
     'Chemistry': '#3F8A6E', 'Physics': '#2F6E96', 'Languages': '#C0607E', 'Economics': '#8C7533', 'Biology': '#4C8C4A',
-    'Literature': '#9A4B8C', 'Psychology': '#B35A5A', 'Engineering': '#55606E', 'Law': '#6D2E46' };
+    'Literature': '#9A4B8C', 'Psychology': '#B35A5A', 'Engineering': '#55606E', 'Law': '#6D2E46', 'Novels': '#B0456C' };
   function catColor(cat) {
     if (CATEGORY_COLORS[cat]) return CATEGORY_COLORS[cat];
     var n = 0; String(cat).split('').forEach(function (ch) { n = (n * 31 + ch.charCodeAt(0)) % 360; });
@@ -116,6 +116,7 @@ LMS.UI = (function () {
       s.results.forEach(function (d) {
         html += '<a class="book-card" href="#book-' + h(d.book.id) + '">' + cover(d.book) + '<div class="book-info"><h3>' + h(d.book.title) + '</h3>' +
           '<p class="muted">' + h(d.book.author) + ' &middot; ' + h(d.book.year || '') + '</p>' + availability(d) +
+          (d.book.language && d.book.language !== 'English' ? ' <span class="avail lang-tag">' + h(d.book.language) + '</span>' : '') +
           (d.available === 0 && d.estimatedReturn ? '<p class="muted">Expected back around ' + h(d.estimatedReturn) + ' (estimate)</p>' : '') +
           (d.queueLength ? '<p class="muted">' + d.queueLength + ' in reservation queue</p>' : '') + '</div></a>';
       });
@@ -132,7 +133,8 @@ LMS.UI = (function () {
       '<div class="box book-head">' + cover(b, 'lg') + '<div class="book-main">' + catChip(b.category) + '<h1>' + h(b.title) + '</h1>' +
       '<p class="byline">by ' + h(b.author) + '</p>' +
       '<div class="facts"><div><span>ISBN</span><b>' + h(b.isbn || '-') + '</b></div><div><span>Year</span><b>' + h(b.year || '-') + '</b></div>' +
-      '<div><span>Publisher</span><b>' + h(b.publisher || '-') + '</b></div><div><span>Book ID</span><b>' + h(b.id) + '</b></div></div>' +
+      '<div><span>Publisher</span><b>' + h(b.publisher || '-') + '</b></div><div><span>Language</span><b>' + h(b.language || 'English') + '</b></div>' +
+      '<div><span>Book ID</span><b>' + h(b.id) + '</b></div></div>' +
       '<div class="facts"><div><span>Copies</span><b>' + d.total + '</b></div><div><span>Available now</span><b>' + d.available + '</b></div><div><span>Reservation queue</span><b>' + d.queueLength + '</b></div></div>';
     if (d.available === 0) {
       html += '<div class="note">' + (d.estimatedReturn

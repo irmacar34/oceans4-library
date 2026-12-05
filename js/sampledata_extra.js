@@ -120,10 +120,55 @@ LMS.extraSampleData = function (today) {
   return { books: books, copies: copies, members: members, loans: loans, reservations: reservations };
 };
 
+// Novels in English, Turkish and Bulgarian (real titles and authors, fictitious ISBNs and copies)
+LMS.novelSampleData = function (today) {
+  var day = function (n) { return LMS.Dates.addDays(today, n); };
+  var list = [
+    ['Kürk Mantolu Madonna', 'Sabahattin Ali', 1943, 'Turkish'], ['Kuyucaklı Yusuf', 'Sabahattin Ali', 1937, 'Turkish'],
+    ['İnce Memed', 'Yaşar Kemal', 1955, 'Turkish'], ['Saatleri Ayarlama Enstitüsü', 'Ahmet Hamdi Tanpınar', 1961, 'Turkish'],
+    ['Huzur', 'Ahmet Hamdi Tanpınar', 1949, 'Turkish'], ['Çalıkuşu', 'Reşat Nuri Güntekin', 1922, 'Turkish'],
+    ['Aşk-ı Memnu', 'Halit Ziya Uşaklıgil', 1900, 'Turkish'], ['Sinekli Bakkal', 'Halide Edib Adıvar', 1936, 'Turkish'],
+    ['Yaban', 'Yakup Kadri Karaosmanoğlu', 1932, 'Turkish'], ['Tutunamayanlar', 'Oğuz Atay', 1972, 'Turkish'],
+    ['Benim Adım Kırmızı', 'Orhan Pamuk', 1998, 'Turkish'], ['Masumiyet Müzesi', 'Orhan Pamuk', 2008, 'Turkish'],
+    ['Pride and Prejudice', 'Jane Austen', 1813, 'English'], ['Crime and Punishment', 'Fyodor Dostoevsky', 1866, 'English'],
+    ['Nineteen Eighty-Four', 'George Orwell', 1949, 'English'], ['Jane Eyre', 'Charlotte Brontë', 1847, 'English'],
+    ['The Great Gatsby', 'F. Scott Fitzgerald', 1925, 'English'], ['Anna Karenina', 'Leo Tolstoy', 1878, 'English'],
+    ['Под игото', 'Иван Вазов', 1894, 'Bulgarian'], ['Тютюн', 'Димитър Димов', 1951, 'Bulgarian']
+  ];
+  var books = [], copies = [], n = 1;
+  list.forEach(function (x, i) {
+    var id = 'BK-' + (1201 + i);
+    books.push({ id: id, title: x[0], author: x[1], isbn: '978-6-0500-' + String(1201 + i) + '-' + (i % 10), category: 'Novels',
+      year: x[2], publisher: x[3] === 'Turkish' ? 'Kitap Evi' : (x[3] === 'Bulgarian' ? 'Balkan House' : 'Classic Books'), language: x[3] });
+    var count = i % 3 === 0 ? 2 : (i % 5 === 0 ? 3 : 1);
+    for (var k = 0; k < count; k++) {
+      copies.push({ copyNo: 'C-' + (1301 + copies.length), bookId: id, status: 'ON_SHELF', floor: '1', section: 'K',
+        shelf: String(1 + Math.floor(n / 6)), location: String(n % 6 + 1).padStart(2, '0') });
+      n++;
+    }
+  });
+  // a few novels are on loan right now
+  var loans = [];
+  var readers = LMS.extraSampleData(today).members.filter(function (m) { return m.activated && m.type === 'student'; });
+  [['C-1301', readers[3].id, -4], ['C-1305', readers[12].id, -9], ['C-1311', readers[25].id, -16], ['C-1320', readers[40].id, -2]].forEach(function (x, i) {
+    var c = copies.find(function (cc) { return cc.copyNo === x[0]; });
+    if (!c) return;
+    c.status = 'ON_LOAN';
+    loans.push({ id: 'L-' + (301 + i), copyNo: x[0], memberId: x[1], issueDate: day(x[2]), dueDate: day(x[2] + 14), returnDate: null, issuedBy: 'staff' });
+  });
+  return { books: books, copies: copies, members: [], loans: loans, reservations: [] };
+};
+
 // Adds the extra records to existing data (used for new data and to update older saved data).
 // Records whose ID, number or ISBN already exists are skipped, so nothing the user added is lost.
 LMS.mergeExtraData = function (data, today) {
-  var extra = LMS.extraSampleData(today);
+  mergeSet(data, LMS.extraSampleData(today));
+  mergeSet(data, LMS.novelSampleData(today));
+  data.version = 4;
+  return data;
+};
+
+function mergeSet(data, extra) {
   var has = function (list, key, value) { return list.some(function (x) { return String(x[key]).toUpperCase() === String(value).toUpperCase(); }); };
   var digits = function (s) { return String(s || '').replace(/[^0-9Xx]/g, ''); };
   var skippedBooks = {}, skippedCopies = {}, skippedMembers = {};
@@ -156,6 +201,4 @@ LMS.mergeExtraData = function (data, today) {
     data.reservations.push(r);
   });
   data.counters.order = order;
-  data.version = 3;
-  return data;
-};
+}
