@@ -63,6 +63,7 @@ For members, the member ID is always taken from the login session, never from th
 
 - **Add a student or academic:** Members → *Register a new member*, then open the member, check the ID card, set a first password and click *Activate account*.
 - **Add a staff member:** Staff → *Add a staff member* (username + password, at least 6 characters).
+- **ID card check on/off:** Settings → *ID card check*. When it is off, staff can activate accounts and issue loans without ticking the ID box.
 - **Change passwords:** Staff → *Change a password*; a member's password can be reset on the member page.
 - **Add books:** Books → *Add a new book*, then add the physical copies on the book page.
 - **See what a student borrowed:** Members → *Find a member* → faculty number.

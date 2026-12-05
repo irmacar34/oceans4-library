@@ -240,19 +240,19 @@ LMS.UI = (function () {
       '<div class="columns"><div class="box"><h2>Member details</h2><p>' +
       '<b>Member ID:</b> ' + h(m.id) + '<br><b>Type:</b> ' + h(m.type) + '<br><b>Faculty / institutional no.:</b> ' + h(m.facultyNo) +
       '<br><b>National ID:</b> ' + h(m.nationalId) + '<br><b>Email:</b> ' + h(m.email) + '<br><b>Phone:</b> ' + h(m.phone) +
-      '<br><b>University status:</b> ' + (m.universityActive ? 'active' : '<b style="color:#c0392b">inactive</b>') +
+      '<br><b>University status:</b> ' + (m.universityActive ? 'active' : '<b style="color:#B42318">inactive</b>') +
       '<br><b>Library account:</b> ' + (m.activated ? 'activated' : 'not activated') + '<br><b>Registered:</b> ' + h(m.registered) +
       '<br><b>Loan rule:</b> up to ' + r.maxLoans + ' books, ' + r.loanDays + ' days</p></div>';
 
     if (!m.activated) {
       html += '<div class="box"><h2>Activate library account</h2><form id="activate-form" data-id="' + h(m.id) + '">' +
-        '<p>Compare the photo on the official ID card with the person and check the faculty number on the student document.</p>' +
-        '<label class="checkbox"><input type="checkbox" id="act-checked"> ID card photo and faculty number checked</label>' +
+        (LMS.Store.idCheckRequired() ? '<p>Compare the photo on the official ID card with the person and check the faculty number on the student document.</p>' +
+        '<label class="checkbox"><input type="checkbox" id="act-checked"> ID card photo and faculty number checked</label>' : '') +
         '<p>' + field('act-password', 'First password for the member', '') + '</p><button type="submit">Activate account</button></form></div>';
     } else {
       html += '<div class="box"><h2>Issue a book to this member</h2><form id="issue-form" data-member="' + h(m.facultyNo) + '">' +
         '<p>' + field('issue-copy', 'Copy number', '', 'text', 'placeholder="e.g. C-301"') + '</p>' +
-        '<label class="checkbox"><input type="checkbox" id="issue-checked"> Official ID card checked</label>' +
+        (LMS.Store.idCheckRequired() ? '<label class="checkbox"><input type="checkbox" id="issue-checked"> Official ID card checked</label>' : '') +
         '<button type="submit">Issue loan</button></form></div>';
     }
     html += '</div>' +
@@ -284,7 +284,7 @@ LMS.UI = (function () {
     return '<h1>Loans and returns</h1><div class="columns">' +
       '<div class="box"><h2>Issue a loan</h2><form id="issue-form">' +
       '<div class="form-row">' + field('issue-member', 'Faculty / institutional no.', '') + field('issue-copy', 'Copy number', '') + '</div>' +
-      '<label class="checkbox"><input type="checkbox" id="issue-checked"> Official ID card checked</label><button type="submit">Issue loan</button></form></div>' +
+      (LMS.Store.idCheckRequired() ? '<label class="checkbox"><input type="checkbox" id="issue-checked"> Official ID card checked</label>' : '') + '<button type="submit">Issue loan</button></form></div>' +
       '<div class="box"><h2>Return a book</h2><form id="return-form"><p>' + field('return-copy', 'Copy number', '') + '</p><button type="submit">Record return</button></form>' +
       '<p class="muted">If someone is waiting for this book, the copy is held for them automatically.</p></div></div>' +
       '<div class="box"><h2>Waiting for shelving</h2>' + table(['Copy', 'Book', 'Location', ''], shelving, 'No books waiting for shelving.') + '</div>' +
@@ -351,7 +351,12 @@ LMS.UI = (function () {
 
   pages.settings = function () {
     var S = LMS.Store;
-    return '<h1>Settings</h1><div class="box"><h2>Test date</h2>' +
+    var idOn = S.idCheckRequired();
+    return '<h1>Settings</h1><div class="box"><h2>ID card check</h2>' +
+      '<p>When this is on, staff must tick that the ID card was checked before activating an account and before every loan (Lab 3 BR-04, BR-05).</p>' +
+      '<p>Status: <b>' + (idOn ? 'ON' : 'OFF') + '</b></p>' +
+      '<button class="' + (idOn ? 'secondary' : '') + '" data-action="toggle-id-check">' + (idOn ? 'Turn ID check off' : 'Turn ID check on') + '</button></div>' +
+      '<div class="box"><h2>Test date</h2>' +
       '<p>For testing, the system can use another date instead of today. This is useful to check overdue books and expired reservation holds.</p>' +
       '<form id="date-form" class="form-row"><div>' + field('set-date', 'Use this date (empty = real date)', S.data.settings.dateOverride, 'date') + '</div>' +
       '<div><button type="submit">Save date</button></div></form><p class="muted">Date in use: ' + h(S.today()) + '</p></div>' +

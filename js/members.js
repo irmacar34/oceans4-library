@@ -114,7 +114,7 @@ LMS.Members = {
     if (!m) throw LMS.AppError(404, 'No member record found. The account cannot be activated.');
     if (!m.universityActive) throw LMS.AppError(409, 'University status is inactive. Activation refused.');
     if (m.activated) throw LMS.AppError(409, 'This account is already active.');
-    if (!idChecked) throw LMS.AppError(400, 'Please confirm that the ID card photo was checked.');
+    if (LMS.Store.idCheckRequired() && !idChecked) throw LMS.AppError(400, 'Please confirm that the ID card photo was checked.');
     if (!password || String(password).length < 4) throw LMS.AppError(400, 'Set a first password with at least 4 characters.');
     m.activated = true;
     m.password = String(password);

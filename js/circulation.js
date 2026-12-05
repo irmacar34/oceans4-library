@@ -14,7 +14,7 @@ LMS.Circulation = {
     var m = this.findMember(memberNumber);
     if (!m) throw LMS.AppError(404, 'Member not found.');
     if (!m.activated || !m.universityActive) throw LMS.AppError(409, 'This member account is not active.');
-    if (!idChecked) throw LMS.AppError(400, 'The ID card must be checked for every loan.');
+    if (LMS.Store.idCheckRequired() && !idChecked) throw LMS.AppError(400, 'The ID card must be checked for every loan.');
 
     var c = Store.copy(String(copyNo || '').trim().toUpperCase());
     if (!c) throw LMS.AppError(404, 'Copy not found.');

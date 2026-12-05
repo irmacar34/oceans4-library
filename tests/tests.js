@@ -155,6 +155,12 @@ LMS.Tests = (function () {
       var e = errorOf(function () { LMS.Staff.add(member('273500101'), { name: 'X', username: 'hacker', password: 'secret12' }); });
       return { ok: e && e.code === 403 };
     });
+    test('T-23', 'ID check can be turned off in Settings', 'Settings', function () {
+      LMS.Store.data.settings.requireIdCheck = false;
+      var r = Circ.issue(staff(), '273500103', 'C-301', false);
+      Mem.activate(staff(), 'M-004', false, 'georgi1');
+      return { ok: !!r.loan && LMS.Store.member('M-004').activated };
+    });
     return results;
   }
 

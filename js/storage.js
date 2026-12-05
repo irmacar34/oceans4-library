@@ -70,6 +70,11 @@ LMS.Store = {
   },
 
   // "today" can be changed in Settings so overdue and pickup rules can be tested
+  // ID card check before activation and loans (Lab 3 BR-04/BR-05). Can be turned off in Settings.
+  idCheckRequired: function () {
+    return this.data.settings.requireIdCheck !== false;
+  },
+
   today: function () {
     return this.data.settings.dateOverride || LMS.Dates.format(new Date());
   },

@@ -286,6 +286,12 @@ var App = {
         st.importState.text = document.getElementById('imp-text').value;
         App.run(function () { st.importState.result = LMS.Import.run(u, st.importState.type, st.importState.text); return st.importState.result; },
           function (r) { return r.imported + ' row(s) imported, ' + r.rejected.length + ' rejected.'; }); break;
+      case 'toggle-id-check':
+        App.run(function () {
+          LMS.Store.data.settings.requireIdCheck = !LMS.Store.idCheckRequired();
+          LMS.Store.log(u.id, 'Setting changed', 'ID check ' + (LMS.Store.idCheckRequired() ? 'on' : 'off'));
+          LMS.Store.save();
+        }, function () { return 'ID card check is now ' + (LMS.Store.idCheckRequired() ? 'ON.' : 'OFF.'); }); break;
       case 'remove-staff':
         App.run(function () { LMS.Staff.remove(u, id); }, 'Staff account removed.'); break;
       case 'reset-data':
